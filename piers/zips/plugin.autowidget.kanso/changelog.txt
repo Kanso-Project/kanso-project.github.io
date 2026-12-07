@@ -1,0 +1,59 @@
+[B]1.2.4.piers.1[/B]
+- Fixed missing/blank text labels on Group Actions (Static, Cycling, Merged) in Kodi 21/22 skins (including Arctic Zephyr) caused by $INFO[Window(10000).Property(...)] inside plugin ListItem labels; restored plain readable "{Group} (Static)", "{Group} (Cycling)", and "{Group} (Merged)" labels
+- Preserved live Window(10000).Property(kanso.autowidget-<id>-title) and -last_refresh updates via RefreshService for Home screen widgets
+
+[B]1.2.3[/B]
+- Made Home screen widget titles truly live & dynamic: widget creation items now bind $INFO[Window(10000).Property(kanso.autowidget-<id>-title)] (pre-populated for clean display in Skin Settings) so Home titles update automatically on every cache refresh, cycling rotation, group rename, and Settings/Edit Group Show Last Refresh Time toggle with zero widget flicker
+- RefreshService populates live title properties for all active widgets immediately on Kodi startup, onSettingsChanged(), and after every background cache write
+- Merged widgets also expose the formatted refresh-time title via ListItem.Property(autoLabel) when Show Last Refresh Time is enabled
+- Kept Skin Settings group browser clean (never bakes static refresh timestamps into shortcut/widget picker folders)
+
+[B]1.2.2[/B]
+- Added global "Show Last Refresh Time Next to Group Title" toggle in Settings (widgets.show_refresh_time, default off) plus per-Group override (Default / Enabled / Disabled) in Edit Group
+- Displays the last cache refresh time next to Widget Group labels & headers across My Groups, Active Widgets, Group Menu, single widgets (PluginCategory & autoLabel), and merged widgets (PluginCategory, autoGroupLabel, autoLastRefresh, and Window(10000).Property(kanso.autowidget-{id}-last_refresh))
+- Automatically updates refresh-time headers after background cache revalidation even when upstream list items are unchanged
+
+[B]1.2.1[/B]
+- Added individual Group "Hide Watched Items" override (Default / Enabled / Disabled) in Edit Group, respected by static, cycling, and merged widgets with instant Home reload on save
+- Fixed RefreshService._flush_pending_refreshes() AttributeError ('NoneType' object has no attribute 'isPlayingVideo') during add-on update/shutdown when a cache worker finishes after cleanup()
+- Added in-flight & 15s recent-write deduplication in RefreshService so expired paths already being fetched are never redundantly scraped twice back-to-back
+- Fixed negative cache expiry duration formatting in logs (-0:14:51 instead of -1 day, 23:45:09)
+
+[B]1.2.0[/B]
+- Fixed Home screen modal guard on static & cycling widgets (auto-initializes silently on Home instead of opening picker dialogs)
+- Fixed PVR section shortcuts to open native Kodi PVR windows (TVGuide, TVChannels, TVRecordings, TVTimers, TVSearch, Radio*) and play .pvr channels cleanly
+- Fixed PlayMedia() argument quoting so plugin/movie URLs containing commas or spaces play reliably
+- Fixed clone/explode path copy notification count to report actual copied items (excluding skipped playable entries)
+- Added widget & per-path Sort Order (Default, Title A-Z/Z-A, Year, Rating, Date Added/Premiered, and deterministic Seeded Random that stays stable across Next Page)
+- Added per-widget Show Next Page and Paged Widget Mode overrides in Edit Widget
+- Added local Virtual Paging for unpaged lists (global widgets.virtual_page_size default 0 + per-widget page_size override) with instant zero-network Previous/Next Page slicing from cache
+- Added proactive idle Background Cache Expiry Sweep (default every 5m while idle, max 4 expired active paths per sweep) to keep Home widgets warm before navigating back to Home
+- Added Hide / Unhide support for shortcuts and paths (context menu toggle + Edit Path; hidden on Home/widgets, labeled Hidden in Group Editor)
+- Added Common Kodi Path Presets picker (Windows, PVR sections, Kodi built-ins) when editing shortcut paths
+- Added cycle-safe Shortcut Subgroups (nested shortcut folders via Add Subgroup with BFS cycle detection)
+- Added Auto-Sync Exploded Groups (source_path + synced toggle on explode and Edit Group, preserving custom user labels/art and manual paths)
+
+[B]1.1.1[/B]
+- Fixed unexpected "Choose Paths to Merge" popup after add-on updates/restarts: RefreshService startup and Active Widgets no longer delete .widget files, and Home screen rendering auto-initializes missing merged .widget files silently instead of opening a modal dialog
+- Hardened manual Clean Old Widget Files to scan script-skinshortcuts-includes.xml, script.skinshortcuts subdirectories, and guisettings.xml with a fail-safe guard refusing deletion if skin references are unreadable
+- Fixed CPythonInvoker SwigDirector_Monitor/SwigDirector_Player circular reference cleanup on service shutdown and eliminated thread wait on context_refresh_group.py via synchronous JSON-RPC NotifyAll
+
+[B]1.1.0[/B]
+- Fixed merged TV show widgets collapsing to 1 poster when Kodi returns empty showtitle; replaced O(N^2) dedup with O(1) canonical DedupeTracker (uniqueid, imdbnumber, normalized title+year, prefer_episodes)
+- Added dedup-first even-quota merging (Interleaved default, Sequential, Random) & configurable Merged Widget Item Limit (default 60, 0 = Unlimited) globally and per-widget
+- Added configurable Default Cache Time setting (default 15 minutes) plus per-Group cache/refresh time override in Edit Group
+- Hardened Stale-While-Revalidate (SWR) instant cache display: Home widgets always render from last-good cache during refreshes/reloads and preserve existing cache on transient upstream errors
+- Added Refresh AutoWidget Group context menu directly beneath Add to AutoWidget Group + Refresh/Clear Cache support for static and merged widgets
+- 5x-10x faster cache reads (compact JSON, pre-cleaned artwork on write, fast file-size lookup, no read-time .history writes, removed legacy recursive convert(), O(1) widget lookup, single-scan skin clean)
+- Atomic JSON writes (.tmp -> os.replace), balanced 2-worker Android concurrency, coalesced targeted widget reloads (eliminating Kodi 22 VideoInfoScanner warnings), orphan cache pruning, and Cache & Widget Status tool
+
+[B]1.0.0[/B]
+- Initial Kanso Project adoption of AutoWidget (based on drinfernoo/plugin.program.autowidget v3.7.0)
+- Full Kodi 21 (Omega) and Kodi 22 (Piers) compatibility using InfoTagVideo and InfoTagMusic setters
+- Removed deprecated ListItem.setInfo(), setCast(), setUniqueIDs(), addStreamInfo(), and script.module.six
+- Migrated settings to modern Kodi <settings version="1"> XML schema with Kanso Studio Icons default
+- Hardened background refresh service with daemon threads, waitForAbort(), and resilient FreeMemory parsing
+- Replaced legacy Extract() restore with Zip-Slip-safe pure-Python zipfile extraction
+- Added one-click "Import from Legacy AutoWidget" migration tool with automatic URL rewriting
+- Fixed 15+ upstream bugs in edit, manage, cache, menu, backup, and refresh modules
+- Added Kanso-themed artwork (icon, fanart, banner, clearlogo)

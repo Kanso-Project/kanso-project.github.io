@@ -1,0 +1,19 @@
+Changelog v1.1.0.omega.2 (2026-12-07):
+- Added provider.seadex and provider.tsukihime to SCRAPER_SETTING_SPECS and SCRAPER_SETTING_IDS so SettingsRouter and startup migration transparently route both new scraper toggles to service.scraper.kanso.
+
+Changelog v1.0.0.6 (2026-12-07):
+- Fixed ConnectivityGate.record_failure() to re-sample the wall clock after slow DNS probes complete, preventing the 15s dns_gate TTL from expiring within milliseconds during Wi-Fi/DNS outages.
+
+Changelog v1.0.0.4 (2026-12-06):
+- Fixed SCRAPER_SETTING_SPECS and migration._write_typed() to migrate list[string] settings (embed.config, torrentio.config) via setStringList() instead of setString().
+- Fixed daemon._get_settings_schema_entries() and daemon.load_settings() to include service.scraper.kanso (control.scraper_settings) and auto-invalidate _SETTINGS_XML_CACHE on (mtime, size) change or plugin hot-update, preventing stale Invalid setting type errors after upgrades.
+
+Changelog v1.0.0.3 (2026-12-06):
+- Extended kanso_service.settings_proxy.SettingsRouter to 4-way routing covering service.scraper.kanso (SCRAPER_SETTING_IDS + scraper settings epoch cache invalidation).
+- Added idempotent one-time kanso_service.migration.migrate_scraper_settings() invoked at startup alongside subtitle migration.
+
+Changelog v1.0.0 (2026-12-05):
+- Initial Kanso-Project release (service.kanso + kanso_service shared module):
+  - Extracted into standalone repository as standalone service.kanso.
+  - Rebranded package to kanso_service, IPC keys to kanso.*, metrics to KANSO_METRIC, and DB sync to Kanso-Project/database.anime.kanso.
+  - Preserves 10 zero-plugin leaf modules, refcounted SQLite deferred-close pooling, 62 service settings, and Kodi 20/21/22 SWIG teardown safety.

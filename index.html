@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanso-Project Kodi Add-on Repository</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <style>
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --border: #30363d;
+            --text: #c9d1d9;
+            --heading: #f0f6fc;
+            --accent: #58a6ff;
+            --accent-hover: #1f6feb;
+            --badge: #238636;
+            --code-bg: #090d13;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+        .container { max-width: 960px; width: 100%; }
+        header { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+        h1 { color: var(--heading); font-size: 2rem; margin: 0 0 0.5rem 0; }
+        p.subtitle { margin: 0; color: #8b949e; font-size: 1.05rem; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .card h2 { margin-top: 0; color: var(--heading); font-size: 1.25rem; }
+        .install-box {
+            background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px;
+            padding: 1rem; font-family: ui-monospace, monospace; margin: 1rem 0; color: #79c0ff;
+        }
+        .btn {
+            background: var(--accent); color: #ffffff; padding: 0.6rem 1.2rem; border-radius: 6px;
+            text-decoration: none; font-weight: 600; display: inline-block;
+        }
+        .btn:hover { background: var(--accent-hover); }
+        .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.85rem; }
+        pre.autoindex {
+            background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px;
+            padding: 1.2rem; font-family: ui-monospace, monospace; font-size: 0.9rem; overflow-x: auto; line-height: 1.5;
+        }
+        pre.autoindex a { color: var(--accent); text-decoration: none; }
+        pre.autoindex a:hover { text-decoration: underline; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+        th { color: var(--heading); font-weight: 600; }
+        .badge { background: var(--badge); color: #fff; padding: 0.2rem 0.5rem; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+        footer { margin-top: 3rem; text-align: center; font-size: 0.85rem; color: #8b949e; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+        footer a { color: var(--accent); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div style="display: flex; align-items: center; gap: 1.25rem;">
+                <img src="logo.png" alt="Kanso-Project Logo" style="height: 64px; object-fit: contain;">
+                <div>
+                    <h1>Kanso-Project Kodi Repository</h1>
+                    <p class="subtitle">Multi-version GitHub Pages repository for Kodi 21 (Omega) &amp; Kodi 22 (Piers).</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="card">
+            <h2>How to Install in Kodi</h2>
+            <ol>
+                <li>In Kodi, open <strong>Settings</strong> &rarr; <strong>File Manager</strong> &rarr; <strong>Add source</strong>.</li>
+                <li>Enter this exact URL and name it <strong>kanso</strong>:</li>
+            </ol>
+            <div class="install-box">https://kanso-project.github.io/</div>
+            <ol start="3">
+                <li>Return to <strong>Settings</strong> &rarr; <strong>Add-ons</strong> &rarr; <strong>Install from zip file</strong> &rarr; <strong>kanso</strong> &rarr; <strong>repository.kanso-2.0.0.zip</strong>.</li>
+                <li>Select <strong>Install from repository</strong> &rarr; <strong>Kanso Project Repository</strong>.</li>
+            </ol>
+            <a href="repository.kanso-2.0.0.zip" class="btn">Download Installer (repository.kanso-2.0.0.zip)</a>
+        </div>
+
+        <div class="card">
+            <h2>Kodi File Manager Index</h2>
+            <pre class="autoindex">
+<a href="repository.kanso-2.0.0.zip">repository.kanso-2.0.0.zip</a>                             07-Dec-2026 21:51              111446
+<a href="repository.kanso-2.0.0.zip.sha256">repository.kanso-2.0.0.zip.sha256</a>                      07-Dec-2026 21:51                  65
+<a href="repo/">repo/</a>                                                  07-Dec-2026 21:51                   -
+<a href="omega/">omega/</a>                                                 07-Dec-2026 21:51                   -
+<a href="piers/">piers/</a>                                                 07-Dec-2026 21:51                   -
+            </pre>
+        </div>
+
+        <div class="card">
+            <h2>Universal (All Kodi Versions) &mdash; <code>/repo/zips/</code></h2>
+            <table>
+                <thead>
+                    <tr><th>Add-on</th><th>Provider</th><th>Version</th><th>Summary</th><th>Folder</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Kanso Anime Studio Icons - Coloured</strong><br><small style="color:#8b949e;">resource.images.studios.kanso.coloured</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.0.0</span></td>
+                        <td>Coloured anime production studio icons</td>
+                        <td><a href="repo/zips/resource.images.studios.kanso.coloured/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso Anime Studio Icons - White</strong><br><small style="color:#8b949e;">resource.images.studios.kanso.white</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.0.0</span></td>
+                        <td>White anime production studio icons</td>
+                        <td><a href="repo/zips/resource.images.studios.kanso.white/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso Project Repository</strong><br><small style="color:#8b949e;">repository.kanso</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v2.0.0</span></td>
+                        <td>Official Kanso Project Add-on Repository</td>
+                        <td><a href="repo/zips/repository.kanso/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h2>Kodi 21 (Omega) &mdash; <code>/omega/zips/</code></h2>
+            <table>
+                <thead>
+                    <tr><th>Add-on</th><th>Provider</th><th>Version</th><th>Summary</th><th>Folder</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Kanso</strong><br><small style="color:#8b949e;">plugin.video.kanso</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.3.0.omega.3</span></td>
+                        <td>Hardened, Kodi 20/21/22 anime streaming add-on for Kanso Project</td>
+                        <td><a href="omega/zips/plugin.video.kanso/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso - Context Menu</strong><br><small style="color:#8b949e;">context.kanso</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.0.0.omega.2</span></td>
+                        <td>Kanso - Global Context Menu Items</td>
+                        <td><a href="omega/zips/context.kanso/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso Anime Scraper</strong><br><small style="color:#8b949e;">metadata.anime.kanso</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.0.0</span></td>
+                        <td>Anime Metadata Indexer powered by AniList and Kanso Mappings</td>
+                        <td><a href="omega/zips/metadata.anime.kanso/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso AutoWidget</strong><br><small style="color:#8b949e;">plugin.autowidget.kanso</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.2.4.omega.1</span></td>
+                        <td>Automatically rotates and merges Kodi home-screen widgets</td>
+                        <td><a href="omega/zips/plugin.autowidget.kanso/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso Background Service</strong><br><small style="color:#8b949e;">service.kanso</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.1.0.omega.2</span></td>
+                        <td>Background maintenance, database sync, and service settings for Kanso</td>
+                        <td><a href="omega/zips/service.kanso/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso FlareSolverr Service</strong><br><small style="color:#8b949e;">service.kanso.flaresolverr</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.0.0</span></td>
+                        <td>Local FlareSolverr service for Kodi.</td>
+                        <td><a href="omega/zips/service.kanso.flaresolverr/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso Megacloud Solver</strong><br><small style="color:#8b949e;">service.kanso.megacloud</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.1.0.omega.1</span></td>
+                        <td>Dual-mode MegaCloud/Rabbitstream decryptor module and standalone HTTP webservice.</td>
+                        <td><a href="omega/zips/service.kanso.megacloud/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso Scrapers</strong><br><small style="color:#8b949e;">service.scraper.kanso</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.2.0.omega.2</span></td>
+                        <td>Standalone Kanso Torrent and Embed scraper module (CocoScrapers-compatible + External API).</td>
+                        <td><a href="omega/zips/service.scraper.kanso/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso Subtitles</strong><br><small style="color:#8b949e;">service.subtitles.kanso</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.0.0.omega.2</span></td>
+                        <td>Kanso Multi-Provider Subtitle Service (VideoOSD)</td>
+                        <td><a href="omega/zips/service.subtitles.kanso/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h2>Kodi 22 (Piers) &mdash; <code>/piers/zips/</code></h2>
+            <table>
+                <thead>
+                    <tr><th>Add-on</th><th>Provider</th><th>Version</th><th>Summary</th><th>Folder</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Kanso</strong><br><small style="color:#8b949e;">plugin.video.kanso</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.3.0.piers.3</span></td>
+                        <td>Hardened, Kodi 20/21/22 anime streaming add-on for Kanso Project</td>
+                        <td><a href="piers/zips/plugin.video.kanso/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso - Context Menu</strong><br><small style="color:#8b949e;">context.kanso</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.0.0.piers.2</span></td>
+                        <td>Kanso - Global Context Menu Items</td>
+                        <td><a href="piers/zips/context.kanso/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso AutoWidget</strong><br><small style="color:#8b949e;">plugin.autowidget.kanso</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.2.4.piers.1</span></td>
+                        <td>Automatically rotates and merges Kodi home-screen widgets</td>
+                        <td><a href="piers/zips/plugin.autowidget.kanso/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso Background Service</strong><br><small style="color:#8b949e;">service.kanso</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.1.0.piers.2</span></td>
+                        <td>Background maintenance, database sync, and service settings for Kanso</td>
+                        <td><a href="piers/zips/service.kanso/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso Megacloud Solver</strong><br><small style="color:#8b949e;">service.kanso.megacloud</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.1.0.piers.1</span></td>
+                        <td>Dual-mode MegaCloud/Rabbitstream decryptor module and standalone HTTP webservice.</td>
+                        <td><a href="piers/zips/service.kanso.megacloud/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso Scrapers</strong><br><small style="color:#8b949e;">service.scraper.kanso</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.2.0.piers.2</span></td>
+                        <td>Standalone Kanso Torrent and Embed scraper module (CocoScrapers-compatible + External API).</td>
+                        <td><a href="piers/zips/service.scraper.kanso/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kanso Subtitles</strong><br><small style="color:#8b949e;">service.subtitles.kanso</small></td>
+                        <td>Kanso Project</td>
+                        <td><span class="badge">v1.0.0.piers.2</span></td>
+                        <td>Kanso Multi-Provider Subtitle Service (VideoOSD)</td>
+                        <td><a href="piers/zips/service.subtitles.kanso/" class="btn btn-sm">Browse</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>Hosted on GitHub Pages &bull; <a href="https://github.com/Kanso-Project">github.com/Kanso-Project</a></p>
+        </footer>
+    </div>
+</body>
+</html>
