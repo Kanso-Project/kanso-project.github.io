@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<addons>
+    <addon id="repository.kanso" name="Kanso Project Repository" version="2.0.0" provider-name="Kanso Project">
+        <requires>
+            <import addon="xbmc.addon" version="12.0.0" />
+        </requires>
+        <extension point="xbmc.addon.repository" name="Kanso Project Repository">
+            <dir>
+                <info compressed="false">https://kanso-project.github.io/repo/zips/addons.xml.gz</info>
+                <checksum verify="sha256">https://kanso-project.github.io/repo/zips/addons.xml.gz.sha256</checksum>
+                <datadir zip="true">https://kanso-project.github.io/repo/zips/</datadir>
+                <hashes>sha256</hashes>
+            </dir>
+            <dir minversion="20.9.1" maxversion="21.89.999">
+                <info compressed="false">https://kanso-project.github.io/omega/zips/addons.xml.gz</info>
+                <checksum verify="sha256">https://kanso-project.github.io/omega/zips/addons.xml.gz.sha256</checksum>
+                <datadir zip="true">https://kanso-project.github.io/omega/zips/</datadir>
+                <hashes>sha256</hashes>
+            </dir>
+            <dir minversion="21.90.701">
+                <info compressed="false">https://kanso-project.github.io/piers/zips/addons.xml.gz</info>
+                <checksum verify="sha256">https://kanso-project.github.io/piers/zips/addons.xml.gz.sha256</checksum>
+                <datadir zip="true">https://kanso-project.github.io/piers/zips/</datadir>
+                <hashes>sha256</hashes>
+            </dir>
+        </extension>
+        <extension point="xbmc.addon.metadata">
+            <summary lang="en_GB">Official Kanso Project Add-on Repository</summary>
+            <description lang="en_GB">Official GitHub-hosted Kodi repository for the Kanso anime streaming, metadata, subtitle, and solver add-on ecosystem with dedicated Kodi 21 (Omega) and Kodi 22 (Piers) release channels.</description>
+            <disclaimer lang="en_GB">Official release channel for Kanso Project add-ons.</disclaimer>
+            <platform>all</platform>
+            <license>GPL-3.0-or-later</license>
+            <website>https://kanso-project.github.io/</website>
+            <source>https://github.com/Kanso-Project/repository.kanso</source>
+            <assets>
+                <icon>icon.png</icon>
+                <clearlogo>logo.png</clearlogo>
+            </assets>
+        </extension>
+    </addon>
+    <addon id="resource.images.studios.kanso.coloured" name="Kanso Anime Studio Icons - Coloured" version="1.0.0" provider-name="Kanso Project">
+        <extension point="kodi.resource.images" compile="false" type="studios" />
+        <requires>
+            <import addon="kodi.resource" version="1.0.0" />
+        </requires>
+        <extension point="xbmc.addon.metadata">
+            <summary lang="en_GB">Coloured anime production studio icons</summary>
+            <description lang="en_GB">Coloured studio logos and production company icons for anime media in Kodi skins.</description>
+            <platform>all</platform>
+            <license>GPL-3.0-or-later</license>
+            <website>https://kanso-project.github.io/</website>
+            <source>https://github.com/Kanso-Project/resource.images.studios.kanso.coloured</source>
+            <assets>
+                <icon>icon.png</icon>
+            </assets>
+        </extension>
+    </addon>
+    <addon id="resource.images.studios.kanso.white" name="Kanso Anime Studio Icons - White" version="1.0.0" provider-name="Kanso Project">
+        <extension point="kodi.resource.images" compile="false" type="studios" />
+        <requires>
+            <import addon="kodi.resource" version="1.0.0" />
+        </requires>
+        <extension point="xbmc.addon.metadata">
+            <summary lang="en_GB">White anime production studio icons</summary>
+            <description lang="en_GB">Monochrome white studio logos and production company icons for anime media in Kodi skins.</description>
+            <platform>all</platform>
+            <license>GPL-3.0-or-later</license>
+            <website>https://kanso-project.github.io/</website>
+            <source>https://github.com/Kanso-Project/resource.images.studios.kanso.white</source>
+            <assets>
+                <icon>icon.png</icon>
+            </assets>
+        </extension>
+    </addon>
+</addons>
