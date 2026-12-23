@@ -1,0 +1,8 @@
+================================
+[B]KANSO GATECRASHER v2.1.4[/B]
+Secret-Free /v1 Request Logging
+================================
+
+v2.1.4 Highlights:
+  * Logs every /v1 call (domain, status, tier, transport, state) with zero secrets
+  * Logs /api/v1/domains/test verdicts and warns on POST / missing /v1

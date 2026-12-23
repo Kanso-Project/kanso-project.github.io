@@ -1,0 +1,47 @@
+Changelog v2.1.7 (2026-12-20):
+- Fixed Web UI -> Kodi settings.xml race condition: save_kodi_settings() now skips unchanged values instead of rewriting settings.xml 10 times per save, and GatecrasherServiceController suppresses self-triggered onSettingsChanged() callbacks during Web UI persistence to prevent mid-write settings load errors and transient 127.0.0.1 server bounces.
+
+Changelog v2.1.6 (2026-12-20):
+- Enforced 15-60s request and upstream timeout bounds across /v1, Kodi add-on settings (new request_timeout setting), CLI (--request-timeout / --upstream-timeout), and dynamic server socket timeouts.
+- Added a live Service Settings panel and /api/v1/settings API to the Web UI that syncs changes directly back into Kodi add-on settings without restarting Kodi.
+- Moved Export Vault JSON and Restore Vault JSON into their own dedicated Vault Backup subsection in the Web UI.
+- Suppressed harmless BrokenPipeError / ConnectionResetError tracebacks in server.py when a client closes a connection early.
+
+Changelog v2.1.5 (2026-12-20):
+- Preserve cached cf_clearance vault sessions across a single transient HTTP 503 burst (without cf-mitigated: challenge) instead of immediately wiping the session; require 2 consecutive 503 failures (or any 403 / cf-mitigated: challenge) before eviction, and reset strikes on any 200 OK.
+
+Changelog v2.1.4 (2026-12-20):
+- Added concise, secret-free INFO telemetry logging for POST /v1 calls (command, normalized domain, HTTP status, tier, transport, interstitial state) and /api/v1/domains/test verdicts.
+- Added explicit WARNING log when a caller sends POST / without /v1 so misconfigured fs_url settings are immediately visible in kodi.log.
+
+Changelog v2.1.3 (2026-12-20):
+- Always surface known Cloudflare-protected scraper domains (animepahe.pw and wcostream.tv) in Web UI Domains & Live Connection Diagnostics with Unconfigured status and one-click Open/Verify actions.
+- Added configurable background Session Keep-Alive heartbeat (keepalive_interval_minutes, default 60 min, 0 = off) to slide local TTL and merge refreshed sibling session cookies without evicting on transient network errors.
+- Increased default_ttl_hours maximum from 168h (7 days) to 720h (30 days).
+
+Changelog v2.1.2 (2026-12-20):
+- Fixed MV3 browser extension apex/partitioned cf_clearance cookie capture on sites like www.wcostream.tv (*.parent wildcard host permission, partitionKey: {}, and Firefox firstPartyDomain: null).
+- Polished Web UI dashboard: display cookie count and remaining session TTL in the Cached Domains table, align Verify input inline with action buttons, and auto-refresh the table after Verify Connection tests.
+
+Changelog v2.1.1 (2026-12-20):
+- Made LAN PIN truly optional (leaving lan_pin blank allows LAN Web UI & browser extension sync without requiring a PIN or pairing token while keeping Host/Origin CSRF checks active).
+- Fixed Firefox MV3 extension CSP (explicit script-src/object-src without implicit upgrade-insecure-requests), port-free host permission requests, parent-domain cookie capture (animepahe.pw, wcostream.tv), and Test Service /api/v1/status check.
+- Hardened server CORS preflight (RFC 9110 clean 204 with no Content-Length, Access-Control-Allow-Private-Network, /health CORS for browser extensions).
+- Added Firefox-aligned HTTP/2 SETTINGS/WINDOW_UPDATE and POST Sec-Fetch-Site/Origin/Referer defaults in H2Transport.
+
+Changelog v2.1.0 (2026-12-20):
+- Made service.kanso.gatecrasher 100% self-contained pure Python with zero external software, zero external browsers, and zero native binary dependencies on Android ARM, Windows, Linux, and macOS.
+- Removed curl_cffi, httpx, and external desktop CDP browser modules.
+- Bundled pure-Python MIT HTTP/2 stack (h2, hpack, hyperframe) over Kodi OpenSSL with Chrome-aligned SETTINGS, WINDOW_UPDATE, TLS cipher suite tuning, and ordered browser navigation headers (Chrome, Android Chrome, Edge, Firefox, Safari).
+- Added 100% pure-Python stdlib DNS-over-HTTPS (DoH) JSON resolver with bounded TTL cache and TLS SNI preservation.
+- Expanded Cloudflare/Turnstile/DDoS-Guard interstitial markers, smart seconds/milliseconds maxTimeout auto-normalization, contentType + binary base64 handling, and Python 3.14+ stdlib zstd decoding.
+- Persisted Sec-CH-UA-Platform and Sec-CH-UA-Mobile with idempotent SQLite schema migration, added Netscape cookies.txt import and authenticated Vault JSON export/restore in Web UI, and refactored service.py/default.py into thin Kodi entrypoints.
+
+Changelog v2.0.0 (2026-12-20):
+- Complete clean-slate pure-Python rewrite for Kodi 21 (Omega) & Kodi 22 (Piers) across Android ARM, Windows, Linux, and macOS.
+- Removed all legacy vendored binaries, Selenium, Bottle, Waitress, and upstream sync tooling.
+- Added three-mode runtime: in-process kanso_gatecrasher library, live hot-reloading Kodi xbmc.service (127.0.0.1:8191 default), and standalone CLI.
+- Added WAL SQLite Session Vault, local PNG QR dialog, hardened Web UI, and MV3 browser extension.
+
+Changelog v1.0.0 (2026-12-05):
+- Initial Kanso-Project release (service.kanso.gatecrasher).

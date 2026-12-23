@@ -1,0 +1,4 @@
+Kanso AutoWidget v1.3.3
+================================
+- Serialize concurrent background refreshes per target plugin host in RefreshService._processQueue() while keeping distinct plugins and non-plugin paths running in parallel
+- Add a 1.5s abort-safe inter-item stagger between consecutive refreshes of the same plugin addon to reduce cold CPythonInvoker contention

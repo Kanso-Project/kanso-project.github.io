@@ -1,0 +1,32 @@
+Changelog v2.1.1 (2026-12-21):
+- Metadata & Website Parity:
+  - Add addon.xml website URL and sync changelog/docs metadata
+
+Changelog v2.1.0 (2026-12-16):
+- Add title cleaner (title_cleaner.py) for normalized anime title matching
+- Add strict TV vs. Movie find gating during library searches
+- Add local mappings.db search ahead of remote API queries
+
+Changelog v2.0.3 (2026-12-15):
+- Query filler_ranges table, use vtag.setAvailableFanart, cache show episodes, and gate empty provider futures
+
+Changelog v2.0.2 (2026-12-14):
+- Rename display name to Kanso Anime Information Provider
+
+Changelog v2.0.0 (2026-12-14):
+- Complete rewrite aligned with official Kodi TMDB Python scraper architecture
+- Pure Kodi 20+/21+ InfoTagVideo, PathSpecificSettings, uniqueIDs refresh, and year-aware search
+- Modern <settings version="1"> schema with localized strings.po
+- Multi-provider NFO resolution (MAL, AniList, TMDb, TVDB, IMDb, Simkl)
+- Removed legacy Renamer and context-menu integration
+
+Changelog v1.0.1 (2026-12-13):
+- Database Audit Fixes & UX Wins:
+  - Fix FTS5 search, Music format browse, and MAL placeholder posters
+  - Add batched unique ID lookups and automatic offline metadata enrichment for Kodi lists
+  - Speed up Watch Order via offline DB hydration with chronological franchise fallback
+  - Add live AniZip/AniList API fallbacks across scraper ID bridge, scrobbler, and sequel lookups
+  - Streamline service.kanso and metadata.anime.kanso xz database sync with SHA-256 verification
+
+Changelog v1.0.0 (2026-12-05):
+- Initial Kanso-Project release (metadata.anime.kanso), wired to database.anime.kanso.

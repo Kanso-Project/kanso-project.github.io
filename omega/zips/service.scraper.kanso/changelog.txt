@@ -1,0 +1,56 @@
+Changelog v1.3.0.omega.1 (2026-12-19):
+- Scraper & Icon Consolidation:
+  - Consolidate SeaDex and TsukiHime exclusively into service.scraper.kanso with full episode-matching, NCOP/NCED filtering, and exact per-episode batch sizing (retiring duplicate plugin.video.kanso copies via scraper_bridge)
+  - Deduplicate 33 byte-identical icon PNGs across context.kanso themes (-255.4 KB) with fallback-only _ICON_ALIASES in plugin.video.kanso preserving distinct per-theme icons
+
+Changelog v1.2.5.omega.1 (2026-12-19):
+- MegaPlay Host Cache Isolation:
+  - Scope MegaPlay negative-cache keys (kanso.megaplay.dead) by normalized lowercase hostname (host:mal_id:lang) across plugin.video.kanso and service.scraper.kanso
+  - Prevent dead responses on one embed host (zokoanime.video or megaplay.buzz) from poisoning independent hosts (megaplay.buzz or megaplays.se) across Anikoto and HiAnime scrapes
+  - Ignore legacy un-scoped 2-part Window(10000) cache entries on load
+
+Changelog v1.2.4.omega.1 (2026-12-13):
+- Database Audit Fixes & UX Wins:
+  - Fix FTS5 search, Music format browse, and MAL placeholder posters
+  - Add batched unique ID lookups and automatic offline metadata enrichment for Kodi lists
+  - Speed up Watch Order via offline DB hydration with chronological franchise fallback
+  - Add live AniZip/AniList API fallbacks across scraper ID bridge, scrobbler, and sequel lookups
+  - Streamline service.kanso and metadata.anime.kanso xz database sync with SHA-256 verification
+
+Changelog v1.2.3 (2026-12-13):
+- Database Audit Fixes & UX Wins:
+  - Fix FTS5 search, Music format browse, and MAL placeholder posters
+  - Add batched unique ID lookups and automatic offline metadata enrichment for Kodi lists
+  - Speed up Watch Order via offline DB hydration with chronological franchise fallback
+  - Add live AniZip/AniList API fallbacks across scraper ID bridge, scrobbler, and sequel lookups
+  - Streamline service.kanso and metadata.anime.kanso xz database sync with SHA-256 verification
+
+Changelog v1.2.2 (2026-12-12):
+- Replaced dead GogoAnime/Anitaku mirrors (gogoanime.me, anitaku.bz, anitaku.pe) with live-verified anitaku.com.ro and upgraded gogoanime.py to parse WordPress Animestream search (?s=, div.bsx), series episode lists (div.eplister), and base64 iframe mirror payloads (megaplays.se, megaup.live, megaplay.buzz) with legacy GogoAnime fallback.
+- Removed broken animepahe-pw.translate.goog proxy fallback from domains.py.
+- Updated AniKoto canonical domain and mirrors from dead anikoto.com to live-verified anikoto.me, anikoto.net, and anikototv.bz.
+
+Changelog v1.2.1 (2026-12-12):
+- Synced DEFAULT_DOMAINS with plugin.video.kanso canonical domains (hianime.fm primary + updated mirrors, bitsearch.eu, animetosho.net, animepahe.pw, anikoto.com, gogoanime.me, wcostream.tv).
+- Hardened HiAnime embed scraper to only rotate to fallback mirrors when a mirror fails to load (stops immediately without probing fallbacks on clean 0-result page loads).
+- Defaulted provider.animepahe and provider.gogo to false for fresh installs in settings.xml and control defaults.
+
+Changelog v1.2.0 (2026-12-07):
+- Fixed GetDirectory - Error getting plugin://service.scraper.kanso/ when launching Kanso Scrapers from Kodi Program Add-ons by rendering a clean 5-item Program menu with xbmcplugin.endOfDirectory().
+- Added SeaDex (seadex.moe) curated best-release torrent provider (AniList ID native, pure-stdlib, anime-only, pack-capable, SEADEX/BEST badges).
+- Added TsukiHime (api.tsukihime.org) ID-indexed torrent provider (MAL/AniList/AniDB ID native, pure-stdlib, anime-only, pack-capable).
+- Hardened nekoBT TVDB ID parsing to guard against non-digit values ('movie', 'OVA', 'special').
+- Added provider.seadex and provider.tsukihime toggles (enabled by default) in settings.xml and domains.py.
+
+Changelog v1.1.0 (2026-12-06):
+- Eliminated BeautifulSoup (bs4) dependencies from all 6 torrent providers (Nyaa, AnimeTosho, Bitsearch, Torrentio, PirateBay, nekoBT) so every torrent provider loads cleanly inside third-party hosts like Umbrella, plus added Kodi bs4 sys.path auto-helper for opt-in embed passthrough.
+- Enabled full Season & Show Pack support across Torrentio (pack_capable=True with shared per-URL response cache), PirateBay, and Bitsearch (parallel Sxx / Season X / Complete / S01-Sxx queries) with accurate episode_start, episode_end, last_season, and true_size metadata.
+- Added dual-mode Movie & TV release filtering (lib/kanso/modules/filters.py) for non-anime third-party queries: strict title/year-window matching, movie vs episode separation, undesirable/CAM/TS/sample rejection, foreign single-audio & non-Latin/flag filtering, accurate CAM/SCR/SD quality bucketing, and automatic skipping of anime-only trackers via read-only mappings.db detection (zero regression to native or Umbrella anime results).
+
+Changelog v1.0.0.2 (2026-12-06):
+- Reordered addon.xml extensions (xbmc.service first, xbmc.python.pluginsource second, xbmc.python.module third) so Kanso Scrapers appears under Services and Program add-ons in Kodi's repository browser while keeping full CocoScrapers/Umbrella xbmc.python.module discovery.
+
+Changelog v1.0.0 (2026-12-06):
+- Initial Standalone Release:
+  - Extracted Kanso's 6 Torrent providers (Nyaa, AnimeTosho, nekoBT, Torrentio, Bitsearch, PirateBay) and 5 Embed providers (HiAnime, AniKoto, AnimePahe, GoGoAnime, WatchNixtoons2) into standalone service.scraper.kanso (lib/kanso).
+  - Implemented full CocoScrapers/Umbrella external provider contract (sources(), pack_sources(), modules.cfscrape) plus native Kanso API, bare-Python CLI, and opt-in local HTTP JSON API (disabled by default for zero idle footprint on Kodi 22 Piers).
